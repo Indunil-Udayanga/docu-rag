@@ -1,18 +1,3 @@
-"""
-Core RAG logic for DocuRAG.
-
-This is the same pipeline as the original notebook (PyPDFLoader -> splitter ->
-HuggingFace embeddings -> Chroma -> Groq LLM), refactored into a class so a
-web backend can call it, with a few production fixes:
-
-- Persisted Chroma index (survives server restarts) instead of in-memory only.
-- One vector store per uploaded document (keyed by doc_id) instead of a single
-  global store, so multiple documents don't get mixed together.
-- A stricter prompt that tells the model to say when it doesn't know, instead
-  of guessing when the context doesn't contain the answer.
-- Source page numbers returned alongside the answer.
-"""
-
 import os
 import shutil
 import uuid
