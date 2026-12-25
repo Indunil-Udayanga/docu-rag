@@ -53,4 +53,7 @@ def ask_question(req: AskRequest):
         raise HTTPException(status_code=400, detail="Question can't be empty.")
     try:
         return store.ask(req.doc_id, req.question)
-    excepapp.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+    except DocuRAGError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
