@@ -42,7 +42,6 @@ class DocuRAGError(Exception):
 
 
 class DocumentStore:
-    """Tracks uploaded documents and their vector indexes for this session."""
 
     def __init__(self):
         self._embedding_model = None
@@ -123,10 +122,7 @@ class DocumentStore:
         )
         return {"answer": response.content, "sources": sources}
 
-
-# Single shared store for the process (fine for a demo / single-user backend).
 store = DocumentStore()
-
 
 def save_upload(file_bytes: bytes, filename: str) -> Path:
     dest = UPLOAD_DIR / f"{uuid.uuid4().hex[:8]}_{filename}"
