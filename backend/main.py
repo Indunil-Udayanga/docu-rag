@@ -7,7 +7,7 @@ from rag import store, save_upload, DocuRAGError
 
 app = FastAPI(title="DocuRAG API")
 
-# Allow the frontend (served from anywhere, e.g. a local file server) to call this API.
+# Allow the frontend to call this API.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -47,17 +47,10 @@ async def upload_document(file: UploadFile = File(...)):
         raise HTTPException(status_code=422, detail=str(e))
     return result
 
-
 @app.post("/api/ask")
 def ask_question(req: AskRequest):
     if not req.question.strip():
         raise HTTPException(status_code=400, detail="Question can't be empty.")
     try:
         return store.ask(req.doc_id, req.question)
-    except DocuRAGError as e:
-        raise HTTPException(status_code=404, detail=str(e))
-
-
-# Serve the frontend directly from FastAPI too, so you can run everything
-# from one process during local dev: uvicorn main:app --reload
-app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+    excepapp.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
